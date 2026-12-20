@@ -1,0 +1,25 @@
+export const PRODUCT_SLUGS = [
+  "creme-de-jour-anti-age",
+  "serum-visage-anti-age",
+  "gommage-2en1-gel-de-cactus",
+  "shampoing-extrait-ortie",
+  "shampoing-solide",
+  "masque-capillaire-reparateur",
+  "serum-capillaire-demelant",
+  "soin-capillaire",
+  "creme-solaire",
+  "lotion-nettoyante",
+  "masque-eclaircissant",
+  "hydrolat",
+  "baume-reparateur-mains-et-pieds",
+  "deodorant-solide",
+  "dentifrice-en-poudre",
+  "dentifrice-solide",
+  "savon-au-cactus",
+  "savon-au-romarin",
+  "savon-au-nila",
+  "savon-a-l-argile-verte",
+  "savon-de-douche",
+] as const;
+
+export type ProductSlug = (typeof PRODUCT_SLUGS)[number];

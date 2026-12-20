@@ -1,0 +1,25 @@
+import type { ProductSlug } from "./slugs";
+
+export const PLACEHOLDER_PRICES_DZD = {
+  "creme-de-jour-anti-age": 2400,
+  "serum-visage-anti-age": 2800,
+  "gommage-2en1-gel-de-cactus": 1600,
+  "shampoing-extrait-ortie": 1400,
+  "shampoing-solide": 900,
+  "masque-capillaire-reparateur": 1800,
+  "serum-capillaire-demelant": 1500,
+  "soin-capillaire": 1400,
+  "creme-solaire": 2200,
+  "lotion-nettoyante": 1300,
+  "masque-eclaircissant": 1700,
+  hydrolat: 1000,
+  "baume-reparateur-mains-et-pieds": 1100,
+  "deodorant-solide": 1000,
+  "dentifrice-en-poudre": 800,
+  "dentifrice-solide": 900,
+  "savon-au-cactus": 600,
+  "savon-au-romarin": 600,
+  "savon-au-nila": 700,
+  "savon-a-l-argile-verte": 700,
+  "savon-de-douche": 650,
+} satisfies Record<ProductSlug, number>;

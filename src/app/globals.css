@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Kalissa";
+  src:
+    url("/fonts/Kalissa.woff2") format("woff2"),
+    url("/fonts/Kalissa.otf") format("opentype"),
+    url("/fonts/Kalissa.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-violet: #62184e;
+  --color-cactus: #bdcb79;
+  --color-foret: #57562c;
+  --color-orange: #f0713b;
+  --color-peche: #f3cab2;
+  --color-ivoire: #f1ebe3;
+
+  --font-sans: var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Kalissa", var(--font-josefin), ui-sans-serif, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-card: 0.5rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-ivoire);
+    color: var(--color-violet);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-cactus);
+    color: var(--color-violet);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-cactus);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility container-page {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@theme {
+  --animate-bump: bump 0.4s var(--ease-soft);
+  @keyframes bump {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Animated underline for text links */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-soft);
+  }
+  &:hover::after,
+  &[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Row of Amazigh diamonds (the losange of the monogram) used as a divider */
+.diamond-row {
+  height: 0.75rem;
+  background-color: currentColor;
+  opacity: 0.35;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M12 1 19 6 12 11 5 6Z' fill='none' stroke='black'/%3E%3C/svg%3E")
+    repeat-x center / 24px 12px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M12 1 19 6 12 11 5 6Z' fill='none' stroke='black'/%3E%3C/svg%3E")
+    repeat-x center / 24px 12px;
+}
+
+/* Side sheets (cart drawer, mobile nav) built on <dialog> */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog.sheet {
+  transition:
+    transform 0.45s var(--ease-soft),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+dialog.sheet-right {
+  transform: translateX(100%);
+}
+dialog.sheet-left {
+  transform: translateX(-100%);
+}
+dialog.sheet[open] {
+  transform: translateX(0);
+}
+@starting-style {
+  dialog.sheet-right[open] {
+    transform: translateX(100%);
+  }
+  dialog.sheet-left[open] {
+    transform: translateX(-100%);
+  }
+}
+dialog.sheet::backdrop {
+  background-color: rgb(98 24 78 / 0);
+  transition:
+    background-color 0.45s var(--ease-soft),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+dialog.sheet[open]::backdrop {
+  background-color: rgb(98 24 78 / 0.5);
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    background-color: rgb(98 24 78 / 0);
+  }
+}
+
+/* Entrance animation for above-the-fold content (no JS needed) */
+@theme {
+  --animate-rise: rise 0.9s var(--ease-soft) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Scroll reveal: only hidden when scripting is available, so no-JS visitors see everything */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.9s var(--ease-soft),
+      transform 0.9s var(--ease-soft);
+  }
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Palette-tinted illustration: the PNG is only a shape, the colour is a background */
+.illustration {
+  -webkit-mask: var(--illustration) center / contain no-repeat;
+  mask: var(--illustration) center / contain no-repeat;
+}
+
+/* Slow drift of the hero illustration, tied to page scroll (progressive enhancement) */
+@keyframes hero-drift {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-4rem) rotate(4deg); }
+}
+@supports (animation-timeline: scroll()) {
+  .hero-float {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-float { animation: none; }
+}
+
+/* Native <details> accordions: hide the default marker, soft open animation */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+@keyframes accordion-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > .accordion-body { animation: accordion-in 0.45s var(--ease-soft) both; }
